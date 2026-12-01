@@ -135,6 +135,8 @@ La diapositiva tiene cuatro puntos. Los puntos 2 y 3 son **alternativas** (ocurr
 
 #### Punto 1: la publicación pasa el pedido
 
+**Qué hace la función `publicar` de `Publicacion`:** Recibe el pedido de publicar, se lo pasa al estado actual y, si salió bien, guarda la fecha de publicación.
+
 `domain/model/Publicacion.java`, líneas 166-169
 
 ```java
@@ -146,7 +148,7 @@ public void publicar(String actorId, LocalDateTime ahora) {
 
 **Línea 166: la presentación de la acción.** Los datos van de a pares: primero qué clase de dato es y después cómo se llama.
 
-| Palabra | Qué función cumple | En criollo |
+| Palabra | Qué función cumple | Qué hace |
 |---|---|---|
 | `public` | Quién puede usarla | «Cualquier parte del programa puede pedirlo» |
 | `void` | Qué devuelve | «Nada: hago el trabajo y no contesto» |
@@ -161,7 +163,7 @@ public void publicar(String actorId, LocalDateTime ahora) {
 
 **Línea 167: pasar el pedido.**
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `estado` | El estado en el que está esta publicación ahora |
 | `.` | «Pedile a…» |
@@ -174,7 +176,7 @@ Se lee: «Estado actual, publicame a mí, a pedido de este usuario». **Es el co
 
 **Línea 168: anotar la fecha.**
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `this.fechaPublicacion` | **Mi** casillero «fecha de publicación» |
 | `=` | «Guardá ahí» (no es «es igual a») |
@@ -185,6 +187,8 @@ Solo se llega a esta línea si la 167 salió bien.
 **Línea 169:** `}` cierra la acción.
 
 #### Punto 2: el borrador sí puede
+
+**Qué hace la función `publicar` del estado borrador:** Verifica que la publicación esté completa y la pasa a Publicada.
 
 `domain/estado/publicacion/EstadoBorrador.java`, líneas 15-18
 
@@ -197,7 +201,7 @@ public void publicar(Publicacion p, String actorId) {
 
 Esta es la versión de `publicar` que tiene el estado **borrador**. Se ejecuta cuando la línea 167 llega a una publicación en borrador.
 
-| Línea | Parte | En criollo |
+| Línea | Parte | Qué hace |
 |---|---|---|
 | 15 | `public void publicar` | Acción pública llamada `publicar` que no devuelve nada |
 | 15 | `Publicacion p` | Recibe la publicación (el `this` de la línea 167) y la llama `p` |
@@ -211,6 +215,8 @@ Esta es la versión de `publicar` que tiene el estado **borrador**. Se ejecuta c
 
 #### Punto 3: los demás estados no pueden
 
+**Qué hace la función `publicar` de la base:** Impide publicar: lanza un error. La usan los estados que no permiten esa acción.
+
 `domain/estado/publicacion/EstadoPublicacionBase.java`, líneas 13-15
 
 ```java
@@ -221,7 +227,7 @@ public void publicar(Publicacion p, String actorId) {
 
 Esta es la versión de la **base**. La usan todos los estados que no escriben la suya: publicada, pausada, cerrada y cancelada.
 
-| Línea | Parte | En criollo |
+| Línea | Parte | Qué hace |
 |---|---|---|
 | 13 | Igual que la línea 15 del punto 2 | La misma acción, con los mismos datos |
 | 14 | `throw` | «Lanzá un error y frená todo» |
@@ -231,6 +237,8 @@ Esta es la versión de la **base**. La usan todos los estados que no escriben la
 «Transición» es el paso de un estado a otro. Como el error ocurre acá, la línea 168 del punto 1 no llega a ejecutarse: no se guarda ninguna fecha.
 
 #### Punto 4: el cambio de estado
+
+**Qué hace la función `cambiarEstado`:** Anota el cambio en el historial y reemplaza el estado actual por el nuevo.
 
 `domain/model/Publicacion.java`, líneas 191-195
 
@@ -245,7 +253,7 @@ public void cambiarEstado(EstadoPublicacion nuevo, String actorId, String motivo
 
 Es lo que se pide en la línea 17 del punto 2.
 
-| Línea | Parte | En criollo |
+| Línea | Parte | Qué hace |
 |---|---|---|
 | 191 | `EstadoPublicacion nuevo` | Recibe el estado al que hay que pasar |
 | 191 | `String actorId, String motivo` | Recibe quién lo hace y por qué |

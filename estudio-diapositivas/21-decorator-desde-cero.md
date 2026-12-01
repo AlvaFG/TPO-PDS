@@ -29,6 +29,8 @@ En SkillSwap, el precio de una publicación se va envolviendo con descuentos.
 
 ### Punto 1: lo que tienen en común
 
+**Qué hace las funciones `calcularPrecio` y `getDescripcion` (declaración):** Definen lo que todo precio tiene que poder contestar: cuánto es y cómo se describe.
+
 `domain/precio/ICalculoPrecio.java`, líneas 9-14
 
 ```java
@@ -41,6 +43,8 @@ public interface ICalculoPrecio {
 Publicación y descuentos responden a las mismas dos preguntas: «¿cuánto vale?» y «¿cómo se describe?».
 
 ### Punto 2: envolver
+
+**Qué hace la función `calcularPrecio` del decorador:** Pide el precio de lo que envuelve y le aplica su descuento.
 
 `domain/precio/PromocionDecorator.java`, líneas 22-24
 
@@ -60,6 +64,8 @@ Se lee de adentro hacia afuera:
 
 ### Punto 3: un ajuste concreto
 
+**Qué hace la función `aplicar` del descuento porcentual:** Resta el porcentaje al precio recibido, sin bajar de cero.
+
 `domain/precio/DescuentoPorcentual.java`, líneas 21-23
 
 ```java
@@ -68,7 +74,7 @@ public SkillCoins aplicar(SkillCoins precio) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `precio.porcentaje(porcentaje)` | Calcula el descuento (10 % de 180 = 18) |
 | `precio.restarHastaCero(...)` | Lo resta, sin bajar de cero (180 − 18 = 162) |
@@ -76,6 +82,8 @@ public SkillCoins aplicar(SkillCoins precio) {
 `DescuentoMontoFijo` hace lo mismo restando una cantidad fija.
 
 ### Punto 4: armar la cadena
+
+**Qué hace la función `cotizar`:** Parte del precio de la publicación y le agrega una capa por cada promoción vigente.
 
 `domain/model/Publicacion.java`, líneas 246-254
 
@@ -91,7 +99,7 @@ public ICalculoPrecio cotizar(LocalDate fecha) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `ICalculoPrecio precio = this;` | Empieza con la publicación sola |
 | `for (... : promociones)` | Por cada promoción |

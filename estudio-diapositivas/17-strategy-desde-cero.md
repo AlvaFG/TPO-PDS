@@ -29,6 +29,8 @@ SkillSwap lo usa dos veces: para el **reintegro** y para la **recomendación**.
 
 ### Punto 1: la obligación
 
+**Qué hace la función `calcularReintegro` (declaración):** Obliga a toda política a saber calcular cuánto se devuelve. No hace la cuenta.
+
 `domain/politica/PoliticaCancelacion.java`, línea 40
 
 ```java
@@ -36,7 +38,7 @@ public abstract SkillCoins calcularReintegro(SkillCoins pagado,
         LocalDateTime inicio, LocalDateTime cancelacion);
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `public` | Cualquiera puede pedirlo |
 | `abstract` | «Acá no digo cómo; cada hija lo tiene que escribir» |
@@ -48,6 +50,8 @@ public abstract SkillCoins calcularReintegro(SkillCoins pagado,
 | `;` en lugar de `{ }` | No tiene cuerpo: no hay pasos escritos |
 
 ### Punto 2: la política flexible
+
+**Qué hace la función `calcularReintegro` de la política flexible:** Calcula cuánto devolver según las horas que faltan: todo, la mitad o nada.
 
 `domain/politica/PoliticaFlexible.java`, líneas 34-43
 
@@ -65,7 +69,7 @@ public SkillCoins calcularReintegro(SkillCoins pagado, LocalDateTime inicio,
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `long horas = ...` | Crea un casillero de número entero llamado `horas` y guarda el resultado |
 | `horasDeAnticipacion(...)` | Cuántas horas faltan entre la cancelación y el inicio |
@@ -87,6 +91,8 @@ Por defecto `horasReintegroTotal` es 24 y `horasReintegroParcial` es 2:
 
 ### Punto 3: quién la usa
 
+**Qué hace la función `calcularReintegro` de la contratación confirmada:** Decide quién define el reintegro: si cancela quien ofrece el servicio o no hay política, devuelve todo; si no, le pide la cuenta a la política.
+
 `domain/estado/contratacion/EstadoConfirmada.java`, líneas 56-62
 
 ```java
@@ -100,7 +106,7 @@ private SkillCoins calcularReintegro(Contratacion c, String actorId,
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `private` | Solo lo usa esta clase |
 | `c` | La contratación que se cancela |
@@ -130,6 +136,8 @@ La línea punteada con triángulo significa «cumple esta obligación». La `I` 
 
 ### Punto 1: la obligación
 
+**Qué hace la función `recomendar` (declaración):** Obliga a toda estrategia a devolver una lista de publicaciones recomendadas para un perfil.
+
 `application/recomendacion/IEstrategiaRecomendacion.java`
 
 ```java
@@ -144,6 +152,8 @@ public interface IEstrategiaRecomendacion {
 
 ### Punto 2: el servicio solo conoce la obligación
 
+**Qué hace esta línea:** Pide las recomendadas a la estrategia, las divide en páginas y las prepara para mostrarlas.
+
 `application/service/RecomendacionService.java`, línea 39
 
 ```java
@@ -156,6 +166,8 @@ return Pagina.de(estrategia.recomendar(perfil, candidatas), pagina, tamanio)
 - `.map(PublicacionDto::desde)`: convierte cada publicación al formato que se muestra en pantalla.
 
 ### Punto 3: dónde se elige
+
+**Qué hace la función `crear`:** Arma la aplicación eligiendo la recomendación por popularidad reciente.
 
 `ConfiguracionApp.java`, líneas 58-60
 

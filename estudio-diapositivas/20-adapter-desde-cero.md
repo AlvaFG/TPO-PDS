@@ -12,7 +12,7 @@ La aplicación quiere decir `enviar(notificacion)`. El proveedor de push solo en
 
 ## Los tres nombres que hay que saber
 
-| Nombre | Quién es | En criollo |
+| Nombre | Quién es | Qué hace |
 |---|---|---|
 | **Target** | `ICanalNotificacion` | Lo que la aplicación quiere usar |
 | **Adaptee** | `PushClientMock` | El proveedor, que no se toca |
@@ -31,6 +31,8 @@ No hay ninguna línea entre el cliente y el proveedor. Esa es la idea.
 
 ### Punto 1: el Target
 
+**Qué hace la función `enviar` (declaración):** Define lo que la aplicación le pide a cualquier canal: enviar una notificación.
+
 `application/port/ICanalNotificacion.java`, líneas 8-11
 
 ```java
@@ -43,6 +45,8 @@ public interface ICanalNotificacion {
 
 ### Punto 2: el Adaptee
 
+**Qué hace la función `push`:** Es la del proveedor simulado: recibe un dispositivo y un texto, registra el envío y responde que salió bien.
+
 `infrastructure/adapter/PushClientMock.java`, líneas 20-24
 
 ```java
@@ -53,7 +57,7 @@ public int push(String deviceId, String payload) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `public int` | Devuelve un número |
 | `String deviceId, String payload` | Pide un dispositivo y un texto, **no** una notificación |
@@ -64,6 +68,8 @@ public int push(String deviceId, String payload) {
 Es **simulado** (*Mock*): no usa internet. Representa a un proveedor real.
 
 ### Punto 3: el Adapter
+
+**Qué hace la función `enviar` del adaptador:** Convierte la notificación al formato del proveedor, la envía con `push` y controla la respuesta.
 
 `infrastructure/adapter/PushAdapter.java`, líneas 19-27
 
@@ -78,7 +84,7 @@ public void enviar(Notificacion notificacion) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `public void enviar(...)` | Cumple el Target: se ofrece como la aplicación lo espera |
 | `String payload = ...` | Convierte la notificación en el texto que quiere el proveedor |

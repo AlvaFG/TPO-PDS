@@ -29,6 +29,8 @@ En SkillSwap: se acepta una solicitud, se publica el aviso y reaccionan los obse
 
 ### Punto 1: la inscripción
 
+**Qué hace este fragmento:** Crea el publicador de eventos y anota en su lista a los dos observadores.
+
 `ConfiguracionApp.java`, líneas 63-65
 
 ```java
@@ -37,7 +39,7 @@ eventos.suscribir(new NotificacionObserver(p.perfiles(), p.canales()));
 eventos.suscribir(new ReputacionObserver(p.perfiles(), p.calificaciones()));
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `new PublicadorEventos()` | Crea el publicador, con la lista vacía |
 | `eventos.suscribir(...)` | «Anotá a este en tu lista» |
@@ -47,13 +49,15 @@ Ocurre una vez, cuando arranca la aplicación.
 
 ### Punto 2: avisar a todos
 
+**Qué hace la función `publicar`:** Avisa lo que pasó a todos los observadores anotados, uno por uno.
+
 `application/evento/PublicadorEventos.java`, línea 25
 
 ```java
 observers.forEach(observer -> observer.actualizar(evento));
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `observers` | La lista de suscriptos |
 | `forEach` | «Por cada uno…» |
@@ -63,6 +67,8 @@ observers.forEach(observer -> observer.actualizar(evento));
 **La línea clave:** el publicador no sabe quiénes son ni qué hacen.
 
 ### Punto 3: un observador reacciona
+
+**Qué hace la función `actualizar` del observador de avisos:** Busca a cada persona que debe enterarse y le manda la notificación.
 
 `application/evento/NotificacionObserver.java`, líneas 25-29
 
@@ -75,7 +81,7 @@ public void actualizar(EventoContratacion evento) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `EventoContratacion evento` | Qué pasó, con sus datos |
 | `for (... : evento.destinatarios())` | «Por cada persona a la que hay que avisar» |
@@ -86,6 +92,8 @@ public void actualizar(EventoContratacion evento) {
 El otro observador, `ReputacionObserver`, recibe el mismo evento pero solo actúa cuando el hecho es una calificación registrada.
 
 ## Código: quién publica (diapositiva 20)
+
+**Qué hace este fragmento:** Acepta la solicitud, guarda los cambios y recién después avisa que fue aceptada.
 
 `application/service/ContratacionService.java`, líneas 76-82
 
@@ -99,7 +107,7 @@ Contratacion contratacion = transacciones.ejecutar(() -> {
 eventos.publicar(EventoContratacion.de(contratacion, TipoEvento.SOLICITUD_ACEPTADA));
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `transacciones.ejecutar(() -> { ... })` | «Hacé todo lo de adentro junto: o sale todo, o no se guarda nada» |
 | `delProveedor(...)` | Busca la contratación y verifica que sea de quien acepta |

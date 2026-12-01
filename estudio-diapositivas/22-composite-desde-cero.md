@@ -12,7 +12,7 @@ En SkillSwap, una categoría («Tecnología») contiene subcategorías y habilid
 
 ## Los nombres que hay que saber
 
-| Nombre | Quién es | En criollo |
+| Nombre | Quién es | Qué hace |
 |---|---|---|
 | **Componente** | `ElementoCatalogo` | Lo común a todos |
 | **Compuesto** | `Categoria` | La carpeta: tiene hijos |
@@ -31,6 +31,8 @@ En SkillSwap, una categoría («Tecnología») contiene subcategorías y habilid
 
 ### Punto 1: el comportamiento por defecto
 
+**Qué hace la función `recolectarCategoriaIds` del componente:** Por defecto no hace nada: un elemento suelto no aporta números de categoría.
+
 `domain/catalogo/ElementoCatalogo.java`, líneas 46-47
 
 ```java
@@ -38,7 +40,7 @@ protected void recolectarCategoriaIds(List<Long> ids) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `List<Long> ids` | Recibe una lista de números identificadores |
 | `{ }` vacío | No hace nada |
@@ -46,6 +48,8 @@ protected void recolectarCategoriaIds(List<Long> ids) {
 Un elemento, por defecto, **no anota nada** en la lista. `Habilidad` no lo cambia.
 
 ### Punto 2: la categoría
+
+**Qué hace la función `recolectarCategoriaIds` de la categoría:** Anota su número y les pide lo mismo a todos sus hijos.
 
 `domain/catalogo/Categoria.java`, líneas 65-68
 
@@ -56,7 +60,7 @@ protected void recolectarCategoriaIds(List<Long> ids) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `ids.add(getId());` | «Anoto mi número en la lista» |
 | `hijos.forEach(hijo -> ...)` | «Y a cada hijo le pido lo mismo» |
@@ -66,6 +70,8 @@ Un hijo que es categoría repite el proceso; uno que es habilidad no hace nada. 
 **La línea clave:** no pregunta qué es cada hijo.
 
 ### Punto 3: la hoja
+
+**Qué hace la función `listarHabilidades` de la habilidad:** Devuelve una lista que contiene solo a esa habilidad.
 
 `domain/catalogo/Habilidad.java`, líneas 28-30
 
@@ -81,6 +87,8 @@ Este fragmento muestra cómo responde una hoja, pero **no interviene en la búsq
 
 ### Punto 4: el cliente
 
+**Qué hace la función `categoriaIds`:** Busca la categoría elegida y devuelve su número junto con los de todas sus subcategorías.
+
 `application/service/BusquedaService.java`, líneas 35-42
 
 ```java
@@ -95,7 +103,7 @@ private List<Long> categoriaIds(Long categoriaId) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `Long categoriaId` | El número de la categoría buscada |
 | `if (categoriaId == null)` | Si no se eligió ninguna |

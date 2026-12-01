@@ -35,6 +35,8 @@ El cliente solo toca las dos interfaces (las que empiezan con `I`).
 
 ### Punto 1: la fábrica decide
 
+**Qué hace la función `crear`:** Recibe el tipo de canal pedido y devuelve el objeto que sabe enviar por ese canal.
+
 `infrastructure/adapter/CanalNotificacionFactory.java`, líneas 29-35
 
 ```java
@@ -47,7 +49,7 @@ public ICanalNotificacion crear(CanalNotificacion canal) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `ICanalNotificacion crear(...)` | La acción `crear` devuelve «algún canal» |
 | `CanalNotificacion canal` | Recibe qué tipo se pide: EMAIL, PUSH o INTERNA |
@@ -60,6 +62,8 @@ Para sumar un canal nuevo se agrega un `case` acá y se escribe la clase nueva.
 
 ### Punto 2: el cliente lo usa
 
+**Qué hace este fragmento:** Por cada canal que eligió el usuario, arma el aviso y lo envía.
+
 `application/evento/NotificacionObserver.java`, líneas 34-36
 
 ```java
@@ -69,7 +73,7 @@ for (CanalNotificacion canal : perfil.getCanales()) {
     canalFactory.crear(canal).enviar(notificacion);
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `for (... canal : perfil.getCanales())` | «Por cada canal que eligió el usuario, repetí» |
 | `new Notificacion(...)` | Arma el aviso: para quién, por dónde, qué pasó, texto y fecha |
@@ -83,6 +87,8 @@ El cliente nunca escribe `new EmailAdapter`: no sabe qué clase le tocó.
 **Ejemplo:** Sofía eligió avisos internos y push. La repetición da dos vueltas: una crea un `CanalInterno` y la otra un `PushAdapter`.
 
 ## Código: la otra fábrica (diapositiva 16)
+
+**Qué hace la función `desdeNombre`:** Recibe el nombre de un estado guardado como texto y devuelve el objeto estado que corresponde.
 
 `domain/estado/publicacion/EstadoPublicacionFactory.java`, líneas 11-23
 
@@ -105,7 +111,7 @@ public static EstadoPublicacion desdeNombre(String nombre) {
 }
 ```
 
-| Parte | En criollo |
+| Parte | Qué hace |
 |---|---|
 | `static` | Se puede pedir sin crear primero una fábrica |
 | `nombre == null \|\| nombre.isBlank()` | «Si no hay nombre o está vacío» |
