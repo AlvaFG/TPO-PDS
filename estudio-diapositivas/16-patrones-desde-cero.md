@@ -186,6 +186,10 @@ Solo se llega a esta línea si la 167 salió bien.
 
 **Línea 169:** `}` cierra la acción.
 
+**Cómo explicárselo al profesor:**
+
+> «Este es el método `publicar` de `Publicacion`, que en el patrón State es el **contexto**. Recibe quién pide publicar y en qué momento. La publicación no decide si se puede: **delega** en su estado actual, pasándose a sí misma con `this`. Solo si eso sale bien, guarda la fecha de publicación. Así no hay un `if` por cada estado.»
+
 #### Punto 2: el borrador sí puede
 
 **Qué hace la función `publicar` del estado borrador:** Verifica que la publicación esté completa y la pasa a Publicada.
@@ -213,6 +217,10 @@ Esta es la versión de `publicar` que tiene el estado **borrador**. Se ejecuta c
 | 17 | `"Publicada"` | Tercer dato: el motivo. Las comillas indican un texto escrito tal cual |
 | 18 | `}` | Cierra la acción |
 
+**Cómo explicárselo al profesor:**
+
+> «Esta es la implementación de `publicar` en el **estado concreto** borrador. Primero valida que la publicación esté completa y después le pide al contexto que cambie al estado publicada. El estado decide la transición; el contexto la ejecuta.»
+
 #### Punto 3: los demás estados no pueden
 
 **Qué hace la función `publicar` de la base:** Impide publicar: lanza un error. La usan los estados que no permiten esa acción.
@@ -235,6 +243,10 @@ Esta es la versión de la **base**. La usan todos los estados que no escriben la
 | 15 | `}` | Cierra la acción |
 
 «Transición» es el paso de un estado a otro. Como el error ocurre acá, la línea 168 del punto 1 no llega a ejecutarse: no se guarda ninguna fecha.
+
+**Cómo explicárselo al profesor:**
+
+> «Esta es la **clase base abstracta** de los estados. Por defecto, publicar lanza una **excepción**. Los estados que no redefinen el método heredan este comportamiento, así que cada uno escribe solo lo que permite y no se repite código.»
 
 #### Punto 4: el cambio de estado
 
@@ -268,6 +280,10 @@ Es lo que se pide en la línea 17 del punto 2.
 
 El orden importa: primero se anota en el historial (cuando `estado` todavía es el anterior) y recién después se reemplaza.
 
+**Cómo explicárselo al profesor:**
+
+> «`cambiarEstado` es el **único punto** que modifica el estado. Primero registra en el historial el estado anterior, el nuevo, quién lo hizo y por qué; después reemplaza el objeto estado. También guarda el nombre como texto para **persistirlo** en la base.»
+
 #### El recorrido completo
 
 | Caso | Camino |
@@ -275,6 +291,22 @@ El orden importa: primero se anota en el historial (cuando `estado` todavía es 
 | Publicar un borrador completo | 1 → 2 → 4 → vuelve al 1 y guarda la fecha |
 | Borrador al que le falta un dato | 1 → 2, se corta en la revisión |
 | Publicar algo ya publicado | 1 → 3, se corta con error |
+
+### Cómo hablarlo
+
+| En vez de decir | Decí |
+|---|---|
+| función | método |
+| le pasa el pedido | delega |
+| la publicación | el contexto |
+| da error | lanza una excepción |
+
+### Preguntas probables
+
+- **¿Qué es `this`?** La propia publicación. Se pasa para que el estado pueda cambiarla.
+- **¿Qué es `estado`?** Un atributo de tipo `EstadoPublicacion`, la interfaz. El contexto no conoce la clase concreta.
+- **¿Qué pasa si ya está publicada?** Responde la clase base, que lanza una excepción, y la fecha no se modifica.
+- **¿Qué principio favorece?** Abierto/cerrado: un estado nuevo es una clase nueva. Se apoya en el polimorfismo.
 
 ### En una frase para la defensa
 

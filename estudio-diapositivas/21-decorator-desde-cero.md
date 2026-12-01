@@ -42,6 +42,10 @@ public interface ICalculoPrecio {
 
 Publicación y descuentos responden a las mismas dos preguntas: «¿cuánto vale?» y «¿cómo se describe?».
 
+**Cómo explicárselo al profesor:**
+
+> «`ICalculoPrecio` es el **componente**. La publicación y los descuentos implementan la misma interfaz, por eso son intercambiables.»
+
 ### Punto 2: envolver
 
 **Qué hace la función `calcularPrecio` del decorador:** Pide el precio de lo que envuelve y le aplica su descuento.
@@ -62,6 +66,10 @@ Se lee de adentro hacia afuera:
 
 **La línea clave del patrón.** Lo de adentro puede ser la publicación u otro descuento: da igual.
 
+**Cómo explicárselo al profesor:**
+
+> «`PromocionDecorator` es el **decorador abstracto**. Contiene otro `ICalculoPrecio`, le pide su precio y le aplica el ajuste propio. Como además es un `ICalculoPrecio`, se puede volver a envolver.»
+
 ### Punto 3: un ajuste concreto
 
 **Qué hace la función `aplicar` del descuento porcentual:** Resta el porcentaje al precio recibido, sin bajar de cero.
@@ -80,6 +88,10 @@ public SkillCoins aplicar(SkillCoins precio) {
 | `precio.restarHastaCero(...)` | Lo resta, sin bajar de cero (180 − 18 = 162) |
 
 `DescuentoMontoFijo` hace lo mismo restando una cantidad fija.
+
+**Cómo explicárselo al profesor:**
+
+> «Este es un **decorador concreto**: solo define cómo ajusta el precio, descontando un porcentaje sin bajar de cero.»
 
 ### Punto 4: armar la cadena
 
@@ -106,6 +118,10 @@ public ICalculoPrecio cotizar(LocalDate fecha) {
 | `if (promocion.estaVigente(fecha))` | Solo si está vigente en esa fecha |
 | `precio = promocion.decorar(precio);` | **Envuelve** lo que había en una capa nueva |
 | `return precio;` | Entrega la capa de afuera |
+
+**Cómo explicárselo al profesor:**
+
+> «`cotizar` arma la **cadena**: parte de la publicación y agrega una capa por cada promoción vigente. Se combinan en tiempo de ejecución, sin una subclase por combinación.»
 
 ## Ejemplo completo
 

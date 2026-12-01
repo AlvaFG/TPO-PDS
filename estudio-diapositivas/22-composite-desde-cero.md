@@ -47,6 +47,10 @@ protected void recolectarCategoriaIds(List<Long> ids) {
 
 Un elemento, por defecto, **no anota nada** en la lista. `Habilidad` no lo cambia.
 
+**Cómo explicárselo al profesor:**
+
+> «`ElementoCatalogo` es el **componente**. Define el comportamiento por defecto: un elemento no aporta identificadores de categoría.»
+
 ### Punto 2: la categoría
 
 **Qué hace la función `recolectarCategoriaIds` de la categoría:** Anota su número y les pide lo mismo a todos sus hijos.
@@ -69,6 +73,10 @@ Un hijo que es categoría repite el proceso; uno que es habilidad no hace nada. 
 
 **La línea clave:** no pregunta qué es cada hijo.
 
+**Cómo explicárselo al profesor:**
+
+> «`Categoria` es el **compuesto**. Se agrega a sí misma y delega en sus hijos de forma **recursiva**, sin preguntar si cada uno es categoría o habilidad.»
+
 ### Punto 3: la hoja
 
 **Qué hace la función `listarHabilidades` de la habilidad:** Devuelve una lista que contiene solo a esa habilidad.
@@ -84,6 +92,10 @@ public List<Habilidad> listarHabilidades() {
 Cuando se le pide la lista de habilidades, contesta «una lista conmigo adentro». No tiene hijos a quienes preguntar.
 
 Este fragmento muestra cómo responde una hoja, pero **no interviene en la búsqueda por categoría** del ejemplo: esa usa los identificadores de los puntos 1 y 2.
+
+**Cómo explicárselo al profesor:**
+
+> «`Habilidad` es la **hoja**: no tiene hijos y responde por sí misma, con una lista que la contiene solo a ella. Cumple la misma interfaz que una categoría.»
 
 ### Punto 4: el cliente
 
@@ -113,6 +125,10 @@ private List<Long> categoriaIds(Long categoriaId) {
 | `.listarSubcategoriaIds()` | Pide todos los números de ese árbol |
 
 El cliente hace **un solo pedido** y no recorre el árbol.
+
+**Cómo explicárselo al profesor:**
+
+> «El **cliente** busca la categoría y hace un solo pedido. No recorre el árbol ni sabe cuántos niveles tiene.»
 
 ## Ejemplo completo
 

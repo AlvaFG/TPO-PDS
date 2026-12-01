@@ -43,6 +43,10 @@ public interface ICanalNotificacion {
 
 «Todo canal tiene que saber enviar una notificación». No dice cómo.
 
+**Cómo explicárselo al profesor:**
+
+> «`ICanalNotificacion` es el **Target**: la interfaz que la aplicación necesita. Está definida por la aplicación, no por el proveedor.»
+
 ### Punto 2: el Adaptee
 
 **Qué hace la función `push`:** Es la del proveedor simulado: recibe un dispositivo y un texto, registra el envío y responde que salió bien.
@@ -66,6 +70,10 @@ public int push(String deviceId, String payload) {
 | `return OK` | Contesta que salió bien (200) |
 
 Es **simulado** (*Mock*): no usa internet. Representa a un proveedor real.
+
+**Cómo explicárselo al profesor:**
+
+> «`PushClientMock` es el **Adaptee**: simula el SDK del proveedor. Su interfaz es distinta, pide un dispositivo y un texto, y no la podemos modificar.»
 
 ### Punto 3: el Adapter
 
@@ -98,6 +106,10 @@ public void enviar(Notificacion notificacion) {
 El Adapter hace dos cosas: **traduce** los datos y **delega** el envío.
 
 **Ejemplo:** cuando a Sofía le toca un push, en la consola se ve `[push] device-user-sofia`.
+
+**Cómo explicárselo al profesor:**
+
+> «`PushAdapter` es el **Adapter**: implementa el Target y contiene al Adaptee. **Traduce** la notificación al formato del proveedor y **delega** el envío. Si cambia el proveedor, cambia solo esta clase.»
 
 ## En una frase para la defensa
 

@@ -47,6 +47,10 @@ eventos.suscribir(new ReputacionObserver(p.perfiles(), p.calificaciones()));
 
 Ocurre una vez, cuando arranca la aplicación.
 
+**Cómo explicárselo al profesor:**
+
+> «Acá se **suscriben** los observadores al arrancar la aplicación. El sujeto los recibe como `IEventoObserver`, así que puede haber cualquier cantidad.»
+
 ### Punto 2: avisar a todos
 
 **Qué hace la función `publicar`:** Avisa lo que pasó a todos los observadores anotados, uno por uno.
@@ -65,6 +69,10 @@ observers.forEach(observer -> observer.actualizar(evento));
 | `observer.actualizar(evento)` | «Enterate de lo que pasó» |
 
 **La línea clave:** el publicador no sabe quiénes son ni qué hacen.
+
+**Cómo explicárselo al profesor:**
+
+> «`publicar` es la **notificación** del patrón: recorre la lista y llama a `actualizar` en cada observador. El sujeto no sabe qué hace cada uno.»
 
 ### Punto 3: un observador reacciona
 
@@ -91,6 +99,10 @@ public void actualizar(EventoContratacion evento) {
 
 El otro observador, `ReputacionObserver`, recibe el mismo evento pero solo actúa cuando el hecho es una calificación registrada.
 
+**Cómo explicárselo al profesor:**
+
+> «Este es un **observador concreto**. Al enterarse del evento, busca a cada destinatario y le envía la notificación. La lógica de avisos queda separada de la de contrataciones.»
+
 ## Código: quién publica (diapositiva 20)
 
 **Qué hace este fragmento:** Acepta la solicitud, guarda los cambios y recién después avisa que fue aceptada.
@@ -116,6 +128,10 @@ eventos.publicar(EventoContratacion.de(contratacion, TipoEvento.SOLICITUD_ACEPTA
 | `eventos.publicar(...)` | **La línea clave:** avisa que se aceptó |
 
 El aviso está **después** de guardar. Si algo falla antes (*rollback*, deshacer), no se avisa de algo que no pasó.
+
+**Cómo explicárselo al profesor:**
+
+> «El servicio acepta la solicitud dentro de una **transacción** y publica el evento **después** de confirmarla. Si hay un *rollback*, no se avisa algo que no ocurrió.»
 
 ## El recorrido completo
 

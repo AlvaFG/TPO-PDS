@@ -60,6 +60,10 @@ public ICanalNotificacion crear(CanalNotificacion canal) {
 
 Para sumar un canal nuevo se agrega un `case` acá y se escribe la clase nueva.
 
+**Cómo explicárselo al profesor:**
+
+> «`CanalNotificacionFactory` es la **fábrica**. Según el tipo de canal pedido, crea el objeto concreto y lo devuelve como `ICanalNotificacion`. La decisión de qué clase instanciar queda en un solo lugar.»
+
 ### Punto 2: el cliente lo usa
 
 **Qué hace este fragmento:** Por cada canal que eligió el usuario, arma el aviso y lo envía.
@@ -85,6 +89,10 @@ El fragmento termina antes de la `}` que cierra la repetición.
 El cliente nunca escribe `new EmailAdapter`: no sabe qué clase le tocó.
 
 **Ejemplo:** Sofía eligió avisos internos y push. La repetición da dos vueltas: una crea un `CanalInterno` y la otra un `PushAdapter`.
+
+**Cómo explicárselo al profesor:**
+
+> «Este es el **cliente**. Por cada canal elegido por el usuario pide el objeto a la fábrica y llama a `enviar`. Nunca hace `new` de un canal concreto, así que tiene **bajo acoplamiento**.»
 
 ## Código: la otra fábrica (diapositiva 16)
 
@@ -122,6 +130,10 @@ public static EstadoPublicacion desdeNombre(String nombre) {
 | `+` entre textos | Los pega |
 
 Esta fábrica no figura en el diagrama de la diapositiva 14, que muestra la de canales.
+
+**Cómo explicárselo al profesor:**
+
+> «Es la misma idea aplicada a los estados: la base guarda un texto y esta fábrica **reconstruye** el objeto estado correspondiente. Si el nombre no existe, lanza una excepción.»
 
 ## En una frase para la defensa
 

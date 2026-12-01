@@ -49,6 +49,10 @@ public abstract SkillCoins calcularReintegro(SkillCoins pagado,
 | `LocalDateTime cancelacion` | Cuándo se cancela |
 | `;` en lugar de `{ }` | No tiene cuerpo: no hay pasos escritos |
 
+**Cómo explicárselo al profesor:**
+
+> «`PoliticaCancelacion` es la **estrategia**. Declara un método **abstracto**: toda política tiene que calcular un reintegro, pero cada una lo resuelve a su manera.»
+
 ### Punto 2: la política flexible
 
 **Qué hace la función `calcularReintegro` de la política flexible:** Calcula cuánto devolver según las horas que faltan: todo, la mitad o nada.
@@ -89,6 +93,10 @@ Por defecto `horasReintegroTotal` es 24 y `horasReintegroParcial` es 2:
 
 `PoliticaEstricta` hace la misma pregunta con otra regla: la mitad si faltan 72 horas o más, y si no, nada. No aparece en el código de la presentación, solo en el diagrama.
 
+**Cómo explicárselo al profesor:**
+
+> «`PoliticaFlexible` es una **estrategia concreta**. Calcula las horas de anticipación y devuelve el total, la mitad o nada. Los umbrales son atributos, así que se pueden configurar.»
+
 ### Punto 3: quién la usa
 
 **Qué hace la función `calcularReintegro` de la contratación confirmada:** Decide quién define el reintegro: si cancela quien ofrece el servicio o no hay política, devuelve todo; si no, le pide la cuenta a la política.
@@ -121,6 +129,10 @@ Si cancela quien ofrece el servicio, o no hay política, se devuelve todo. Si no
 
 Este código está en un estado de la contratación (`EstadoConfirmada`): solo en ese momento hay algo pagado para devolver.
 
+**Cómo explicárselo al profesor:**
+
+> «Acá se **usa** la estrategia. Si cancela quien ofrece el servicio, se devuelve todo. Si no, se llama a `calcularReintegro` sobre la interfaz común, sin saber qué política concreta es: eso es **polimorfismo**.»
+
 ## Diagrama de la recomendación (diapositiva 11)
 
 | Pieza | Papel |
@@ -150,6 +162,10 @@ public interface IEstrategiaRecomendacion {
 - `List<Publicacion>`: una lista de publicaciones.
 - Se lee: «te doy un perfil y unas candidatas; devolveme una lista de recomendadas».
 
+**Cómo explicárselo al profesor:**
+
+> «El segundo uso de Strategy: la **interfaz** `IEstrategiaRecomendacion` define que cualquier estrategia recibe un perfil y publicaciones candidatas y devuelve las recomendadas.»
+
 ### Punto 2: el servicio solo conoce la obligación
 
 **Qué hace esta línea:** Pide las recomendadas a la estrategia, las divide en páginas y las prepara para mostrarlas.
@@ -165,6 +181,10 @@ return Pagina.de(estrategia.recomendar(perfil, candidatas), pagina, tamanio)
 - `Pagina.de(..., pagina, tamanio)`: corta el resultado en páginas.
 - `.map(PublicacionDto::desde)`: convierte cada publicación al formato que se muestra en pantalla.
 
+**Cómo explicárselo al profesor:**
+
+> «`RecomendacionService` depende solo de la interfaz. No sabe si ordena por popularidad o por afinidad, y por eso no cambia cuando cambia el criterio.»
+
 ### Punto 3: dónde se elige
 
 **Qué hace la función `crear`:** Arma la aplicación eligiendo la recomendación por popularidad reciente.
@@ -179,6 +199,10 @@ public static UiControllers crear(Puertos p) {
 
 - `new PopularidadReciente(...)`: acá se elige la estrategia, al armar la aplicación.
 - Para cambiar a la otra se modifica **esta línea**; `RecomendacionService` no se toca.
+
+**Cómo explicárselo al profesor:**
+
+> «La estrategia concreta se **inyecta** al armar la aplicación. Cambiar el criterio es cambiar esta línea: el principio **abierto/cerrado**.»
 
 ## En una frase para la defensa
 
